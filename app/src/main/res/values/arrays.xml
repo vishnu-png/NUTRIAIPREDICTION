@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="diet_preferences_array">
+        <item>Vegetarian</item>
+        <item>Vegan</item>
+        <item>Keto</item>
+        <item>Paleo</item>
+        <item>Non-Vegetarian</item>
+    </string-array>
+    <string-array name="languages_array">
+        <item>English</item>
+        <item>Spanish</item>
+        <item>French</item>
+        <item>German</item>
+    </string-array>
+    <string-array name="units_array">
+        <item>Metric (kg, cm)</item>
+        <item>Imperial (lb, ft)</item>
+    </string-array>
+</resources>

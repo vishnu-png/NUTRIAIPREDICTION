@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="brand_green">#009688</color>
+    <color name="brand_green_dark">#00796B</color>
+    <color name="onboarding_background">#F0FDF4</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#4B5563</color>
+    <color name="white_overlay">#FFFFFF</color>
+</resources>

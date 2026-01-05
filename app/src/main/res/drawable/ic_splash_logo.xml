@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- White Rounded Background -->
+    <path
+        android:pathData="M20,0 L80,0 A20,20 0 0 1 100,20 L100,80 A20,20 0 0 1 80,100 L20,100 A20,20 0 0 1 0,80 L0,20 A20,20 0 0 1 20,0 Z"
+        android:fillColor="@color/white"/>
+    
+    <!-- Green Sparkle Icon (Central Star) -->
+    <!-- Simplified sparkle shape: 4 stars/diamond points -->
+    <path
+        android:pathData="M50,20 C50,20 55,45 80,50 C55,55 50,80 50,80 C50,80 45,55 20,50 C45,45 50,20 50,20 Z"
+        android:strokeWidth="3"
+        android:strokeColor="@color/brand_green"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+
+    <!-- Small plus/sparkles -->
+    <path
+        android:pathData="M75,25 L85,25 M80,20 L80,30"
+        android:strokeWidth="2"
+        android:strokeColor="@color/brand_green"
+        android:strokeLineCap="round"/>
+        
+    <path
+        android:pathData="M15,65 L25,65 M20,60 L20,70"
+        android:strokeWidth="2"
+        android:strokeColor="@color/brand_green"
+        android:strokeLineCap="round"/>
+
+</vector>
