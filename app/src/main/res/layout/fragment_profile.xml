@@ -65,6 +65,60 @@
             android:paddingHorizontal="24dp"
             app:layout_constraintTop_toBottomOf="@id/layHeader">
 
+            <!-- Upgrade to Premium -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardPremium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardBackgroundColor="#6C5CE7"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:padding="16dp">
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="#8176EE">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="✨"
+                            android:textSize="24sp"/>
+                    </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Upgrade to Premium"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@android:color/white"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Unlock exclusive features"
+                            android:textSize="12sp"
+                            android:textColor="#E0E7FF"/>
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@android:color/white"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
             <!-- Profile & Personal Info -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardProfileInfo"
@@ -160,6 +214,60 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="View and manage health data"
+                            android:textSize="12sp"
+                            android:textColor="#6B7280"/>
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#9CA3AF"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Nutrition Targets -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardNutritionTargets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:padding="16dp">
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="#E8F5E9">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_element_placeholder" 
+                            app:tint="#2E7D32"/>
+                            <!-- Temporarily using placeholder, or ideally a specific nutrition icon if available -->
+                    </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nutrition Targets"
+                            android:textStyle="bold"
+                            android:textColor="#111827"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Set calorie and macro goals"
                             android:textSize="12sp"
                             android:textColor="#6B7280"/>
                     </LinearLayout>
@@ -312,7 +420,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Privacy &amp; Security"
+                            android:text="Security"
                             android:textStyle="bold"
                             android:textColor="#111827"/>
                         <TextView
@@ -368,12 +476,6 @@
                             android:text="App Preferences"
                             android:textStyle="bold"
                             android:textColor="#111827"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Theme, language, and units"
-                            android:textSize="12sp"
-                            android:textColor="#6B7280"/>
                     </LinearLayout>
                     <ImageView
                         android:layout_width="24dp"

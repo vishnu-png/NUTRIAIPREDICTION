@@ -23,6 +23,7 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         // Find views
+        val cardPremium = view.findViewById<CardView>(R.id.cardPremium)
         val cardProfileInfo = view.findViewById<CardView>(R.id.cardProfileInfo)
         val cardHealthRecords = view.findViewById<CardView>(R.id.cardHealthRecords)
         val cardCloudBackup = view.findViewById<CardView>(R.id.cardCloudBackup)
@@ -35,12 +36,20 @@ class ProfileFragment : Fragment() {
 
         // Set Listeners (We'll implement activities for these next)
         
+        cardPremium.setOnClickListener {
+             startActivity(Intent(requireContext(), SubscriptionActivity::class.java))
+        }
+
         cardProfileInfo.setOnClickListener {
              startActivity(Intent(requireContext(), ProfileSettingsActivity::class.java))
         }
 
         cardHealthRecords.setOnClickListener {
              startActivity(Intent(requireContext(), HealthRecordsActivity::class.java))
+        }
+
+        view.findViewById<CardView>(R.id.cardNutritionTargets)?.setOnClickListener {
+             startActivity(Intent(requireContext(), NutritionTargetsActivity::class.java))
         }
 
         cardCloudBackup.setOnClickListener {

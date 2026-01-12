@@ -4,11 +4,6 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
   <path
-      android:fillColor="#2962FF"
+      android:fillColor="#FF000000"
       android:pathData="M16,6l2.29,2.29 -4.88,4.88 -4,-4L2,16.59 3.41,18l6,-6 4,4 6.3,-6.29L22,12V6z"/>
-      <!-- Wait, up trend should be going up. Modifying path for Up Trend -->
-  <path
-      android:fillColor="#2962FF"
-      android:pathData="M16,6l2.29,2.29 -4.88,4.88 -4,-4L2,16.59 3.41,18l6,-6 4,4 6.3,-6.29L22,12V6z"/>
-      <!-- This path is actually zig zag. Let me use a standard trend up path -->
 </vector>

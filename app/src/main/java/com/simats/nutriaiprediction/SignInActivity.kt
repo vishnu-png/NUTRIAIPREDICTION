@@ -37,7 +37,9 @@ class SignInActivity : AppCompatActivity() {
                         "password" to password
                     )
 
+                    android.util.Log.d("SignInActivity", "Attempting login for $email")
                     val result = ApiClient.postForm("login_user.php", params)
+                    android.util.Log.d("SignInActivity", "Login result: ${result.ok}, Code: ${result.httpCode}")
 
                     runOnUiThread {
                         if (result.ok) {
@@ -45,15 +47,20 @@ class SignInActivity : AppCompatActivity() {
                             // TODO: Save token/user info if needed
                              val userId = result.json?.optString("user_id") ?: ""
                              val name = result.json?.optString("name") ?: ""
+                             val targetCals = result.json?.optInt("target_calories", 2000) ?: 2000
+                             val diet = result.json?.optString("diet_preference", "Non-Veg") ?: "Non-Veg"
                              
                              val prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE)
                              with(prefs.edit()) {
                                  putString("USER_ID", userId)
                                  putString("USER_NAME", name)
+                                 putInt("TARGET_CALORIES", targetCals)
+                                 putString("USER_DIET", diet)
                                  apply()
                              }
 
-                             val intent = Intent(this, LoginMethodActivity::class.java)
+                             val intent = Intent(this@SignInActivity, LoginMethodActivity::class.java)
+                             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                              startActivity(intent)
                              finish()
                         } else {
@@ -62,8 +69,9 @@ class SignInActivity : AppCompatActivity() {
                         }
                     }
                 } catch (e: Exception) {
+                    android.util.Log.e("SignInActivity", "Login Error", e)
                     runOnUiThread {
-                        android.widget.Toast.makeText(this, "Error: ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(this@SignInActivity, "Error: ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }
             }.start()

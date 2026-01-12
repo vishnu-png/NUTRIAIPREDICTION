@@ -38,11 +38,10 @@ class AnalysisDetailActivity : AppCompatActivity() {
 
     private fun getRecs(type: String): String {
         return when (type) {
-            "Iron" -> "• Spinach (Palak)\n• Red Meat / Chicken Liver\n• Lentils (Dal)\n• Pumpkin Seeds\n• Tofu"
-            "Calcium" -> "• Milk & Curd\n• Paneer\n• Almonds\n• Green Leafy Vegetables\n• Soya Bean"
-            "Vitamin D" -> "• Fatty Fish (Salmon)\n• Egg Yolks\n• Mushrooms\n• Fortified Milk\n• Sunlight Exposure (15 mins)"
             "Protein" -> "• Chicken / Fish\n• Eggs\n• Paneer / Tofu\n• Sprouts / Chana\n• Greek Yogurt"
-            else -> "Eat a balanced diet."
+            "Carbs" -> "• Whole Grains (Oats, Brown Rice)\n• Sweet Potatoes\n• Fruits (Bananas, Apples)\n• Legumes\n• Quinoa"
+            "Fats" -> "• Avocados\n• Nuts (Almonds, Walnuts)\n• Olive Oil\n• Fatty Fish\n• Chia Seeds"
+            else -> "Eat a balanced diet including whole grains, lean proteins, healthy fats, and plenty of vegetables."
         }
     }
 }

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#202124"
+    android:padding="16dp">
+
+    <!-- Header -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@android:color/white" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/btnBack"
+        android:layout_marginStart="16dp"
+        android:text="My activity"
+        android:textColor="@android:color/white"
+        android:textSize="20sp" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_alignParentEnd="true"
+        android:src="@android:drawable/ic_menu_add"
+        app:tint="@android:color/white" />
+
+    <!-- Tabs -->
+    <LinearLayout
+        android:id="@+id/layTabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/btnBack"
+        android:gravity="center"
+        android:layout_marginTop="16dp">
+        
+        <TextView
+            android:id="@+id/tvTabHeart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Heart Points"
+            android:background="@drawable/bg_selectable_item"
+            android:backgroundTint="#3C4043"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:textColor="#8AB4F8"/>
+            
+        <TextView
+            android:id="@+id/tvTabSteps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Steps"
+            android:layout_marginStart="16dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:textColor="#9AA0A6"/>
+    </LinearLayout>
+
+    <!-- Date -->
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/layTabs"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp"
+        android:text="Wednesday, 7 January"
+        android:textColor="@android:color/white"
+        android:textSize="16sp" />
+        
+    <TextView
+        android:id="@+id/tvDailyPts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvDate"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="4dp"
+        android:text="7 pts"
+        android:textColor="#00C853"
+        android:drawableStart="@drawable/ic_activity_heart"
+        android:drawableTint="#00C853"
+        android:drawablePadding="6dp"/>
+
+    <!-- Graph Placeholders -->
+    <LinearLayout
+        android:id="@+id/graphContainer"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_below="@id/tvDailyPts"
+        android:layout_marginTop="32dp"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+        
+        <!-- Mock Bars -->
+        <View android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="1"/>
+        <View android:layout_width="6dp" android:layout_height="30dp" android:background="#00C853" android:alpha="0.3" android:layout_marginEnd="4dp"/>
+        <View android:layout_width="6dp" android:layout_height="50dp" android:background="#00C853" android:layout_marginEnd="4dp"/>
+        <View android:layout_width="6dp" android:layout_height="20dp" android:background="#00C853" android:alpha="0.3" android:layout_marginEnd="4dp"/>
+        <View android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="1"/>
+    </LinearLayout>
+
+    <!-- Content Text -->
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/graphContainer"
+        android:layout_marginTop="80dp"
+        android:text="You score Heart Points for each minute of activity that gets your heart pumping, like a brisk walk. Increase the intensity to earn more."
+        android:textColor="#9AA0A6"
+        android:lineSpacingExtra="4dp"/>
+
+
+
+</RelativeLayout>

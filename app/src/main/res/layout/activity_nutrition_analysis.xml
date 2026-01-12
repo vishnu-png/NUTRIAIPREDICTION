@@ -96,9 +96,9 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Iron - Deficient -->
+            <!-- Carbs -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/cardIron"
+                android:id="@+id/cardCarbs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
@@ -114,6 +114,7 @@
                     android:padding="16dp">
 
                     <ImageView
+                        android:id="@+id/ivIconCarbs"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_alert"
@@ -126,7 +127,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:text="Iron"
+                            android:text="Carbohydrates"
                             android:textStyle="bold"
                             android:textColor="#111827"
                             android:textSize="16sp"
@@ -139,14 +140,14 @@
                             android:orientation="horizontal"
                             android:layout_marginTop="4dp">
                             <TextView
-                                android:id="@+id/tvStatusIron"
+                                android:id="@+id/tvStatusCarbs"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="deficient"
                                 android:textColor="#EF4444"
                                 android:textSize="14sp"/>
                             <TextView
-                                android:id="@+id/tvSeverityIron"
+                                android:id="@+id/tvSeverityCarbs"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=" • moderate severity"
@@ -157,9 +158,9 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Calcium - Low -->
+            <!-- Fats -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/cardCalcium"
+                android:id="@+id/cardFats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
@@ -175,7 +176,7 @@
                     android:padding="16dp">
 
                     <ImageView
-                        android:id="@+id/ivIconCalcium"
+                        android:id="@+id/ivIconFats"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_warning"
@@ -188,7 +189,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:text="Calcium"
+                            android:text="Fats"
                             android:textStyle="bold"
                             android:textColor="#111827"
                             android:textSize="16sp"
@@ -201,14 +202,14 @@
                             android:orientation="horizontal"
                             android:layout_marginTop="4dp">
                             <TextView
-                                android:id="@+id/tvStatusCalcium"
+                                android:id="@+id/tvStatusFats"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="low"
                                 android:textColor="#6B7280"
                                 android:textSize="14sp"/>
                             <TextView
-                                android:id="@+id/tvSeverityCalcium"
+                                android:id="@+id/tvSeverityFats"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=" • mild severity"

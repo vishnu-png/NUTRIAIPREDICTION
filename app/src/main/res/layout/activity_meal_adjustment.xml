@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/dashboard_bg"
+    android:padding="24dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:id="@+id/layHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+        
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="#111827"/>
+            
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Meal Adjustment"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#111827"
+            android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Today's Remaining Deficit"
+        android:layout_marginTop="24dp"
+        android:textColor="#6B7280"
+        app:layout_constraintTop_toBottomOf="@id/layHeader"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Progress Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardElevation="2dp"
+        app:layout_constraintTop_toBottomOf="@id/tvDate">
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            
+            <!-- Protein -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="Protein" android:textStyle="bold" android:textColor="#4B5563"/>
+                <ProgressBar
+                    android:id="@+id/pbProRem"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="8dp"
+                    android:layout_weight="1"
+                    android:progressDrawable="@drawable/custom_progress_bar"
+                    android:progressTint="#10B981"
+                    android:layout_marginHorizontal="8dp"/>
+                <TextView android:id="@+id/tvProRem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--g left" android:textColor="#10B981" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Carbs -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="Carbs" android:textStyle="bold" android:textColor="#4B5563"/>
+                <ProgressBar
+                    android:id="@+id/pbCarbsRem"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="8dp"
+                    android:layout_weight="1"
+                    android:progressDrawable="@drawable/custom_progress_bar"
+                    android:progressTint="#F59E0B"
+                    android:layout_marginHorizontal="8dp"/>
+                <TextView android:id="@+id/tvCarbsRem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--g left" android:textColor="#F59E0B" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Fats -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="Fats" android:textStyle="bold" android:textColor="#4B5563"/>
+                <ProgressBar
+                    android:id="@+id/pbFatRem"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="8dp"
+                    android:layout_weight="1"
+                    android:progressDrawable="@drawable/custom_progress_bar"
+                    android:progressTint="#EF4444"
+                    android:layout_marginHorizontal="8dp"/>
+                <TextView android:id="@+id/tvFatRem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--g left" android:textColor="#EF4444" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tvSuggestHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Suggested 'Gap Fillers'"
+        android:layout_marginTop="24dp"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#111827"
+        app:layout_constraintTop_toBottomOf="@id/cardProgress"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSuggestions"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvSuggestHeader"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

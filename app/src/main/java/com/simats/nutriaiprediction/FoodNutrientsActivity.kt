@@ -32,8 +32,8 @@ class FoodNutrientsActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tvValProtein).text = protein.toString()
             findViewById<TextView>(R.id.tvValCarbs).text = carbs.toString()
             findViewById<TextView>(R.id.tvValFats).text = fats.toString()
-            findViewById<TextView>(R.id.tvValFiber).text = fiber.toString()
-            findViewById<TextView>(R.id.tvValSodium).text = sodium.toString()
+            // Fiber and Sodium removed from UI
+
 
             // Set meal type
             val passedMealType = intent.getStringExtra("TARGET_MEAL_TYPE")

@@ -246,6 +246,19 @@
                         android:text="Website: www.nutriai.app"
                         android:textColor="#6B7280"
                         android:textSize="14sp"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnHelp"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/rounded_bg_white"
+                        android:backgroundTint="#0FA176"
+                        android:text="Help"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 

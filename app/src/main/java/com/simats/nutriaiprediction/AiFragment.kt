@@ -30,5 +30,10 @@ class AiFragment : Fragment() {
             val intent = android.content.Intent(requireContext(), RecommendationsActivity::class.java)
             startActivity(intent)
         }
+
+        view.findViewById<View>(R.id.cardOptionAdjustment).setOnClickListener {
+            val intent = android.content.Intent(requireContext(), MealAdjustmentActivity::class.java)
+            startActivity(intent)
+        }
     }
 }

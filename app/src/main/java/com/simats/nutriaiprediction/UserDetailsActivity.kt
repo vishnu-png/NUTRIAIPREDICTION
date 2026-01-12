@@ -98,6 +98,22 @@ class UserDetailsActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     if (result.ok) {
+                        // Save to SharedPreferences for local access
+                        val prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE)
+                        with(prefs.edit()) {
+                             putString("USER_NAME", authName)
+                             putString("USER_EMAIL", authEmail) // access email
+                             putInt("USER_AGE", userAge)
+                             putFloat("USER_HEIGHT", userHeightCm)
+                             putFloat("USER_WEIGHT", userWeightKg)
+                             putString("USER_DIET", dietPreference)
+                             putInt("TARGET_CALS", targetCalories)
+                             putInt("TARGET_PRO", targetProtein)
+                             putInt("TARGET_CARBS", targetCarbs)
+                             putInt("TARGET_FAT", targetFats)
+                             apply()
+                        }
+
                         android.widget.Toast.makeText(this, "Account Created! Welcome!", android.widget.Toast.LENGTH_LONG).show()
                         val intent = Intent(this, SignInActivity::class.java)
                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

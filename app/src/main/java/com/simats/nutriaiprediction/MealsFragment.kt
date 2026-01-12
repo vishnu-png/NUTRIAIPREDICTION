@@ -155,7 +155,16 @@ class MealsFragment : Fragment() {
              android.widget.Toast.makeText(requireContext(), "Generating AI Plan...", android.widget.Toast.LENGTH_SHORT).show()
          }
          Thread {
-             val result = ApiClient.postForm("generate_daily_plan.php", mapOf("user_id" to userId))
+             // Pass Diet Preference explicitly
+             val prefs = requireContext().getSharedPreferences("UserPrefs", android.content.Context.MODE_PRIVATE)
+             val diet = prefs.getString("USER_DIET", "Veg") ?: "Veg"
+
+             val params = mapOf(
+                 "user_id" to userId,
+                 "diet_preference" to diet
+             )
+             
+             val result = ApiClient.postForm("generate_daily_plan.php", params)
              activity?.runOnUiThread {
                  if (result.ok) {
                       android.widget.Toast.makeText(requireContext(), "Plan Generated!", android.widget.Toast.LENGTH_SHORT).show()
@@ -172,11 +181,18 @@ class MealsFragment : Fragment() {
              android.widget.Toast.makeText(requireContext(), "Regenerating Plan...", android.widget.Toast.LENGTH_SHORT).show()
          }
          Thread {
+             val prefs = requireContext().getSharedPreferences("UserPrefs", android.content.Context.MODE_PRIVATE)
+             val diet = prefs.getString("USER_DIET", "Veg") ?: "Veg"
+             
              // 1. Clear existing
              ApiClient.postForm("clear_todays_meals.php", mapOf("user_id" to userId))
              
-             // 2. Generate new
-             val result = ApiClient.postForm("generate_daily_plan.php", mapOf("user_id" to userId))
+             // 2. Generate new with diet param
+             val params = mapOf(
+                 "user_id" to userId,
+                 "diet_preference" to diet
+             )
+             val result = ApiClient.postForm("generate_daily_plan.php", params)
              
              activity?.runOnUiThread {
                  if (result.ok) {

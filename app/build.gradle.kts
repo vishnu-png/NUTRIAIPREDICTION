@@ -52,4 +52,9 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     implementation("com.sun.mail:android-mail:1.6.7")
     implementation("com.sun.mail:android-activation:1.6.7")
+    implementation(libs.play.services.fitness)
+    implementation(libs.play.services.auth)
+    implementation("com.github.yalantis:ucrop:2.2.8")
+    implementation("de.hdodenhof:circleimageview:3.1.0")
+    implementation("com.android.billingclient:billing-ktx:6.1.0")
 }
