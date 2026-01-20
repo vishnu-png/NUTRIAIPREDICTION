@@ -8,6 +8,17 @@
     tools:context=".SplashActivity">
 
     <ImageView
+        android:id="@+id/ivUniversityLogo"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_margin="16dp"
+        android:src="@drawable/university_logo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:elevation="10dp"
+        android:contentDescription="University Logo" />
+
+    <ImageView
         android:id="@+id/ivLogo"
         android:layout_width="120dp"
         android:layout_height="120dp"

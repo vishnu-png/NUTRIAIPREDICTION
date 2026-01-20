@@ -36,6 +36,20 @@ class ProfileFragment : Fragment() {
 
         // Set Listeners (We'll implement activities for these next)
         
+        val tvPremiumStatus = view.findViewById<TextView>(R.id.tvPremiumStatus)
+        
+        // Check subscription status
+        val sharedPref = requireContext().getSharedPreferences("subscription_prefs", android.content.Context.MODE_PRIVATE)
+        val isPremium = sharedPref.getBoolean("is_premium_user", false)
+        
+        if (isPremium) {
+            tvPremiumStatus.text = "ACTIVE"
+            tvPremiumStatus.setTextColor(android.graphics.Color.parseColor("#4CAF50")) // Green for Active
+        } else {
+            tvPremiumStatus.text = "NOT ACTIVE"
+            tvPremiumStatus.setTextColor(android.graphics.Color.parseColor("#FFCC00")) // Yellow for Not Active
+        }
+
         cardPremium.setOnClickListener {
              startActivity(Intent(requireContext(), SubscriptionActivity::class.java))
         }

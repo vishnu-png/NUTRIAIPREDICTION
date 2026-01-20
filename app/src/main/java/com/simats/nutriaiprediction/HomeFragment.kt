@@ -31,12 +31,7 @@ class HomeFragment : Fragment() {
             val prefs = ctx.getSharedPreferences("UserPrefs", android.content.Context.MODE_PRIVATE)
             userId = prefs.getString("USER_ID", "") ?: ""
             
-            view.findViewById<View>(R.id.cardAiInsights)?.setOnClickListener {
-                 parentFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_container, AiInsightsFragment())
-                    .addToBackStack(null)
-                    .commit()
-            }
+
 
             view.findViewById<View>(R.id.cardWaterTracker)?.setOnClickListener {
                  startActivity(android.content.Intent(ctx, WaterTrackerActivity::class.java))

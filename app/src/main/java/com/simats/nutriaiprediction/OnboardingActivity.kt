@@ -28,7 +28,7 @@ class OnboardingActivity : AppCompatActivity() {
     fun finishOnboarding() {
         // Navigate to Auth Option Screen (Ready to Start)
         // Navigate to Subscription Screen (Pre-Auth Paywall)
-        val intent = Intent(this, SubscriptionActivity::class.java)
+        val intent = Intent(this, AuthOptionActivity::class.java)
         startActivity(intent)
         finish()
     }

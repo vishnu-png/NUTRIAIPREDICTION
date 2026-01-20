@@ -53,11 +53,14 @@ class MealAdjustmentActivity : AppCompatActivity() {
                 var totalPro = 0.0
                 var totalCarb = 0.0
                 var totalFat = 0.0
+                
+                val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
 
                 if (result.ok && meals != null) {
                     for (i in 0 until meals.length()) {
                         val obj = meals.optJSONObject(i) ?: continue
-                        if (obj.optInt("is_eaten", 0) == 1) {
+                        // Filter by TODAY's date
+                        if (obj.optString("date") == today && obj.optInt("is_eaten", 0) == 1) {
                             totalPro += obj.optDouble("protein")
                             totalCarb += obj.optDouble("carbs")
                             totalFat += obj.optDouble("fat")
@@ -97,47 +100,65 @@ class MealAdjustmentActivity : AppCompatActivity() {
         val pbFat = findViewById<ProgressBar>(R.id.pbFatRem)
         val tvFat = findViewById<TextView>(R.id.tvFatRem)
 
-        // Calculate INVERSE progress for "Remaining" (Full bar = 100% remaining? No, typical is fill up as you eat)
-        // Let's maximize the bar if 100% remaining. 
-        // Logic: Progress = % Remaining
-        
-        pbPro.progress = ((remPro / goalPro) * 100).toInt()
+        pbPro.progress = if (goalPro > 0) ((remPro / goalPro) * 100).toInt() else 0
         tvPro.text = "${remPro.toInt()}g left"
 
-        pbCarb.progress = ((remCarb / goalCarb) * 100).toInt()
+        pbCarb.progress = if (goalCarb > 0) ((remCarb / goalCarb) * 100).toInt() else 0
         tvCarb.text = "${remCarb.toInt()}g left"
 
-        pbFat.progress = ((remFat / goalFat) * 100).toInt()
+        pbFat.progress = if (goalFat > 0) ((remFat / goalFat) * 100).toInt() else 0
         tvFat.text = "${remFat.toInt()}g left"
     }
 
     private fun generateSuggestions(proRem: Double, carbRem: Double, fatRem: Double) {
         suggestions.clear()
         
-        // Simulating robust search logic locally for now
-        // Ideally we query "suggest_food.php"
+        // Smarter Logic: Suggest items based on gap size
         
-        if (proRem > 10) {
-            suggestions.add(FoodSuggestion("Whey Protein Scatter", 25.0, 2.0, 1.0, 120))
-            suggestions.add(FoodSuggestion("Grilled Chicken Breast (100g)", 31.0, 0.0, 3.6, 165))
-            suggestions.add(FoodSuggestion("Boiled Eggs (2)", 12.0, 1.0, 10.0, 150))
+        // --- PROTEIN ---
+        if (proRem > 30) {
+            suggestions.add(FoodSuggestion("Grilled Chicken Breast (150g)", 46.0, 0.0, 5.0, 250))
+            suggestions.add(FoodSuggestion("Fish Fillet (200g)", 40.0, 0.0, 2.0, 180))
+        } else if (proRem > 15) {
+            suggestions.add(FoodSuggestion("Whey Protein Scoop", 25.0, 2.0, 1.0, 120))
+            suggestions.add(FoodSuggestion("Greek Yogurt (1 cup)", 10.0, 6.0, 0.0, 100))
+        } else if (proRem > 5) {
+            suggestions.add(FoodSuggestion("Boiled Egg (1)", 6.0, 0.5, 5.0, 78))
+            suggestions.add(FoodSuggestion("Almonds (Handful)", 6.0, 6.0, 14.0, 160))
         }
-        
-        if (carbRem > 20) {
+
+        // --- CARBS ---
+        if (carbRem > 50) {
+            suggestions.add(FoodSuggestion("Brown Rice (1 cup)", 5.0, 45.0, 1.6, 215))
+            suggestions.add(FoodSuggestion("Pasta (1.5 cup)", 8.0, 60.0, 2.0, 300))
+        } else if (carbRem > 20) {
+            suggestions.add(FoodSuggestion("Oatmeal (1 cup)", 6.0, 28.0, 2.5, 150))
             suggestions.add(FoodSuggestion("Banana (Large)", 1.0, 27.0, 0.3, 105))
-            suggestions.add(FoodSuggestion("Oatmeal (1 Cup)", 6.0, 28.0, 2.5, 150))
-            suggestions.add(FoodSuggestion("Apple (Medium)", 0.0, 25.0, 0.0, 95))
+        } else if (carbRem > 10) {
+            suggestions.add(FoodSuggestion("Apple (Medium)", 0.3, 25.0, 0.2, 95))
+            suggestions.add(FoodSuggestion("Slice of Bread", 3.0, 15.0, 1.0, 80))
+        }
+
+        // --- FATS ---
+        if (fatRem > 20) {
+             suggestions.add(FoodSuggestion("Avocado (Whole)", 4.0, 17.0, 29.0, 320))
+             suggestions.add(FoodSuggestion("Cheese (2 slices)", 8.0, 2.0, 18.0, 220))
+        } else if (fatRem > 10) {
+             suggestions.add(FoodSuggestion("Peanut Butter (1 tbsp)", 4.0, 3.0, 8.0, 90))
+             suggestions.add(FoodSuggestion("Olive Oil (1 tbsp)", 0.0, 0.0, 14.0, 120))
+        }
+
+        // Fallback or "Balanced Snack" if gaps are small but exist
+        if (suggestions.isEmpty() && (proRem > 0 || carbRem > 0 || fatRem > 0)) {
+            suggestions.add(FoodSuggestion("Mixed Salad", 2.0, 5.0, 0.5, 40))
+            suggestions.add(FoodSuggestion("Protein Bar", 20.0, 20.0, 5.0, 200))
         }
         
-        if (fatRem > 10) {
-            suggestions.add(FoodSuggestion("Almonds (10)", 2.5, 2.0, 6.0, 70))
-            suggestions.add(FoodSuggestion("Peanut Butter (1 tbsp)", 4.0, 3.0, 8.0, 90))
-        }
-        
-        // Fallback
-        if (suggestions.isEmpty()) {
-            suggestions.add(FoodSuggestion("Mixed Salad", 2.0, 5.0, 0.0, 40))
-        }
+        // Remove exact duplicates if any logic overlap
+        // (Simple distinct by name)
+        val uniqueSuggestions = suggestions.distinctBy { it.name }.toMutableList()
+        suggestions.clear()
+        suggestions.addAll(uniqueSuggestions)
 
         adapter.notifyDataSetChanged()
     }
@@ -161,14 +182,14 @@ class MealAdjustmentActivity : AppCompatActivity() {
                     "fat" to food.fat.toString()
                 )
                 
-                val result = ApiClient.postForm("/add_meal_log.php", params)
+                val result = ApiClient.postForm("add_meal_log.php", params)
                 
                 runOnUiThread {
                     if (result.ok) {
                         Toast.makeText(this, "Added to Home Dashboard!", Toast.LENGTH_LONG).show()
                         fetchDailyStats() // Refresh locally
                     } else {
-                        Toast.makeText(this, "Failed to add", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Failed: ${result.errorMessage}", Toast.LENGTH_LONG).show()
                     }
                 }
             } catch (e: Exception) {

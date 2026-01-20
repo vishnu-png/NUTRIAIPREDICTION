@@ -23,7 +23,7 @@ class AppPreferencesActivity : AppCompatActivity() {
 
         val ivBack = findViewById<ImageView>(R.id.ivBack)
         val layHeader = findViewById<View>(R.id.layHeader)
-        val btnResetData = findViewById<View>(R.id.btnResetData)
+
 
         val prefs = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
 
@@ -36,10 +36,7 @@ class AppPreferencesActivity : AppCompatActivity() {
         
         // 3. About & Legal
         findViewById<View>(R.id.btnPrivacyPolicy).setOnClickListener {
-             val intent = Intent(this, LegalTextActivity::class.java)
-             intent.putExtra("TITLE", "Privacy Policy")
-             intent.putExtra("CONTENT_RES_ID", R.string.privacy_policy_content)
-             startActivity(intent)
+             startActivity(Intent(this, PrivacyPolicyActivity::class.java))
         }
 
         findViewById<View>(R.id.btnTerms).setOnClickListener {
@@ -57,27 +54,12 @@ class AppPreferencesActivity : AppCompatActivity() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        // 4. Reset Data
-        btnResetData.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Reset App Data")
-                .setMessage("Are you sure you want to delete all your data and sign out? This cannot be undone.")
-                .setPositiveButton("Reset") { _, _ ->
-                     // Clear Prefs
-                     prefs.edit().clear().apply()
-                     getSharedPreferences("NotificationHistory", Context.MODE_PRIVATE).edit().clear().apply()
-                     
-                     // Clear other prefs if any (e.g. login tokens)
-                     // Navigate to Welcome
-                     val intent = Intent(this, AuthOptionActivity::class.java)
-                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                     startActivity(intent)
-                     
-                     Toast.makeText(this, "App data reset!", Toast.LENGTH_SHORT).show()
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
+        // 4. Delete Account
+        findViewById<View>(R.id.btnDeleteAccount).setOnClickListener {
+            startActivity(Intent(this, DeleteAccountActivity::class.java))
         }
+
+
     }
     
 

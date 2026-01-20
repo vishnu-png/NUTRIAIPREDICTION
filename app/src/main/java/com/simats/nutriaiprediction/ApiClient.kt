@@ -121,7 +121,7 @@ object ApiClient {
                 return ApiResult(false, code, null, "Server Error ($code): Invalid JSON. Response: $snippet", fullUrl)
             }
 
-            val ok = (code in 200..299) && (json.optBoolean("ok", false) == true || json.optString("status") == "success")
+            val ok = (code in 200..299) && (json.optBoolean("ok", false) == true || json.optString("status") == "success" || json.optBoolean("success", false) == true)
 
              return ApiResult(
                 ok = ok,
@@ -210,7 +210,7 @@ object ApiClient {
                 return ApiResult(false, code, null, "Server Error ($code): Invalid JSON. Response: $snippet", fullUrl)
             }
 
-            val ok = (code in 200..299) && (json.optBoolean("ok", false) == true || json.optString("status") == "success")
+            val ok = (code in 200..299) && (json.optBoolean("ok", false) == true || json.optString("status") == "success" || json.optBoolean("success", false) == true)
 
             return ApiResult(
                 ok = ok,

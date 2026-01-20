@@ -104,14 +104,19 @@
                             android:textStyle="bold"
                             android:textSize="18sp"
                             android:textColor="@android:color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Unlock exclusive features"
                             android:textSize="12sp"
                             android:textColor="#E0E7FF"/>
                     </LinearLayout>
-                    <ImageView
+                    <TextView
+                        android:id="@+id/tvPremiumStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="NOT ACTIVE"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFEB3B" 
+                        android:visibility="visible"/>
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_chevron_right"

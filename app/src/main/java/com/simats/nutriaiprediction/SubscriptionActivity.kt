@@ -295,8 +295,8 @@ class SubscriptionActivity : AppCompatActivity(), PurchasesUpdatedListener {
     }
 
     private fun navigateToMain() {
-        // Navigate to Auth Option (Ready to Start) after subscription/skip
-        val intent = Intent(this, AuthOptionActivity::class.java) 
+        // Navigate to Login Method Screen (Choose Login Method) after subscription/skip
+        val intent = Intent(this, LoginMethodActivity::class.java) 
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()

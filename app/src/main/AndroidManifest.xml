@@ -224,6 +224,14 @@
             android:screenOrientation="portrait" />
 
         <activity android:name=".NutritionTargetsActivity" />
+        <activity
+            android:name=".PrivacyPolicyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".DeleteAccountActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <activity android:name=".MealAdjustmentActivity" />
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"
@@ -234,6 +242,8 @@
             android:name=".SubscriptionActivity"
             android:exported="true"
             android:screenOrientation="portrait" />
+
+
 
         <receiver android:name=".WaterNotificationReceiver" />
         <receiver android:name=".MealReminderReceiver" />
