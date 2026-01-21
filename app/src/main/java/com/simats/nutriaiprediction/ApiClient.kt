@@ -17,7 +17,7 @@ object ApiClient {
         val url: String
     )
 
-    private const val BASE_URL = ApiConfig.BASE_URL
+    private val BASE_URL = ApiConfig.BASE_URL
     private const val DEFAULT_TIMEOUT_MS = 15_000
 
     fun postJson(path: String, body: JSONObject): ApiResult {
