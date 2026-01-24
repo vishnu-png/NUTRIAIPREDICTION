@@ -92,13 +92,13 @@
                         android:layout_height="wrap_content"
                         android:text="Predictive Analysis"
                         android:textStyle="bold"
-                        android:textColor="@color/black"
+                        android:textColor="@color/white"
                         android:textSize="16sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Identifies potential deficiencies before symptoms appear"
-                        android:textColor="#374151"
+                        android:textColor="@color/white"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
@@ -133,13 +133,13 @@
                         android:layout_height="wrap_content"
                         android:text="Personalized Recommendations"
                         android:textStyle="bold"
-                        android:textColor="@color/black"
+                        android:textColor="@color/white"
                         android:textSize="16sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Tailored food suggestions based on your unique needs"
-                        android:textColor="#374151"
+                        android:textColor="@color/white"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>

@@ -28,6 +28,11 @@ class SignInActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            if (!email.endsWith("@gmail.com")) {
+                 android.widget.Toast.makeText(this, "Enter proper email", android.widget.Toast.LENGTH_SHORT).show()
+                 return@setOnClickListener
+            }
+
             android.widget.Toast.makeText(this, "Signing in...", android.widget.Toast.LENGTH_SHORT).show()
 
             Thread {

@@ -9,7 +9,7 @@ object ApiConfig {
     private const val PROD_URL = "https://your-domain.com/nutriai_backend/"
 
     // 2. Local Testing URL (Your Computer IP)
-    private const val LOCAL_URL = "http://10.161.60.109/nutriai_backend/"
+    private const val LOCAL_URL = "http://180.235.121.253:8087/nutriai_backend/"
     
     // Auto-Selects based on the flag above
     val BASE_URL = if (IS_PRODUCTION) PROD_URL else LOCAL_URL

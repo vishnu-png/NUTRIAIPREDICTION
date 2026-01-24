@@ -76,13 +76,13 @@
                         android:layout_height="wrap_content"
                         android:text="Manual Meal Tracking"
                         android:textStyle="bold"
-                        android:textColor="@color/black"
+                        android:textColor="@color/white"
                         android:textSize="16sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Log your meals and get instant nutrient breakdown"
-                        android:textColor="#374151"
+                        android:textColor="@color/white"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
@@ -121,13 +121,13 @@
                         android:layout_height="wrap_content"
                         android:text="AI Deficiency Prediction"
                         android:textStyle="bold"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/white"
                         android:textSize="16sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Smart analysis predicts nutritional gaps before they happen"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/white"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
@@ -165,13 +165,13 @@
                         android:layout_height="wrap_content"
                         android:text="Progress Visualization"
                         android:textStyle="bold"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/white"
                         android:textSize="16sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Beautiful charts track your nutrition journey"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/white"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>

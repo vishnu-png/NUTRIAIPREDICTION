@@ -2,5 +2,8 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/NutriAI-Delete-Account" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/NutriAI-Legal-Pages" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/NutriAI-Privacy-Policy" vcs="Git" />
   </component>
 </project>

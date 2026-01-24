@@ -35,15 +35,41 @@ class ChangePasswordActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // TODO: Call API to update password
+            if (newPass.length < 6 || newPass.none { !it.isLetterOrDigit() }) {
+                 Toast.makeText(this, "enter valid password it must contain 6 letter with mandatory special character", Toast.LENGTH_SHORT).show()
+                 return@setOnClickListener
+            }
+
+            // Call API to update password
             Toast.makeText(this, "Updating password...", Toast.LENGTH_SHORT).show()
 
-            // Simulate success
-            Toast.makeText(this, "Password updated successfully!", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, SignInActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-            startActivity(intent)
-            finish()
+            Thread {
+                try {
+                    val params = mapOf(
+                        "email" to email,
+                        "new_password" to newPass
+                    )
+
+                    val result = ApiClient.postForm("reset_password.php", params)
+
+                    runOnUiThread {
+                        if (result.ok) {
+                            Toast.makeText(this@ChangePasswordActivity, "Password updated successfully!", Toast.LENGTH_SHORT).show()
+                            val intent = Intent(this@ChangePasswordActivity, SignInActivity::class.java)
+                            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            val msg = result.errorMessage ?: "Failed to update password"
+                            Toast.makeText(this@ChangePasswordActivity, msg, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                } catch (e: Exception) {
+                    runOnUiThread {
+                        Toast.makeText(this@ChangePasswordActivity, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }.start()
         }
     }
 }

@@ -30,44 +30,44 @@ class SignUpActivity : AppCompatActivity() {
                  return@setOnClickListener
              }
 
-             // Show loading
-             android.widget.Toast.makeText(this, "Generating OTP...", android.widget.Toast.LENGTH_SHORT).show()
+             if (!email.endsWith("@gmail.com")) {
+                 android.widget.Toast.makeText(this, "Enter proper email", android.widget.Toast.LENGTH_SHORT).show()
+                 return@setOnClickListener
+             }
+
+             if (password.length < 6 || password.none { !it.isLetterOrDigit() }) {
+                 android.widget.Toast.makeText(this, "enter valid password it must contain 6 letter with mandatory special character", android.widget.Toast.LENGTH_SHORT).show()
+                 return@setOnClickListener
+             }
 
              // Generate 4-digit OTP
              val otp = (1000..9999).random().toString()
 
-             // Send OTP via EmailSender (Real)
-             EmailSender.sendOtp(this, email, otp, object : EmailSender.EmailCallback {
-                 override fun onSuccess() {
-                     runOnUiThread {
-                         android.widget.Toast.makeText(this@SignUpActivity, "OTP sent to $email", android.widget.Toast.LENGTH_LONG).show()
-                         
-                         // Navigate to OTP Verification
-                         val intent = Intent(this@SignUpActivity, OtpVerificationActivity::class.java)
-                         intent.putExtra("email", email)
-                         intent.putExtra("mode", "signup")
-                         intent.putExtra("otp", otp) 
-                         
-                         // Pass registration details for final creation
-                         intent.putExtra("name", name)
-                         intent.putExtra("password", password)
-                         
-                         // Forward nutrient targets
-                         if (getIntent().extras != null) {
-                             intent.putExtras(getIntent().extras!!)
-                         }
-                         
-                         startActivity(intent)
-                         finish()
-                     }
-                 }
+             // Show OTP in Dialog (Mock)
+             androidx.appcompat.app.AlertDialog.Builder(this)
+                 .setTitle("OTP Verification")
+                 .setMessage("Your OTP is: $otp")
+                 .setPositiveButton("OK") { _, _ ->
+                     // Navigate to OTP Verification
+                     val intent = Intent(this@SignUpActivity, OtpVerificationActivity::class.java)
+                     intent.putExtra("email", email)
+                     intent.putExtra("mode", "signup")
+                     intent.putExtra("otp", otp)
 
-                 override fun onFailure(errorMessage: String) {
-                     runOnUiThread {
-                         android.widget.Toast.makeText(this@SignUpActivity, "Failed: $errorMessage", android.widget.Toast.LENGTH_LONG).show()
+                     // Pass registration details for final creation
+                     intent.putExtra("name", name)
+                     intent.putExtra("password", password)
+
+                     // Forward nutrient targets
+                     if (getIntent().extras != null) {
+                         intent.putExtras(getIntent().extras!!)
                      }
+
+                     startActivity(intent)
+                     finish()
                  }
-             })
+                 .setCancelable(false)
+                 .show()
         }
         
         findViewById<TextView>(R.id.tvSignIn).setOnClickListener {
