@@ -232,7 +232,14 @@ class ProfileSettingsActivity : AppCompatActivity() {
                         "age" to newAge.toString(),
                         "weight" to newWeight.toString(),
                         "height" to newHeight.toString(),
-                        "diet_preference" to newDiet
+                        // Map Display Value to Backend Enum
+                        "diet_preference" to when (newDiet) {
+                            "Vegetarian" -> "veg"
+                            "Non-Vegetarian" -> "non-veg"
+                            "Vegan" -> "vegan"
+                            "Keto" -> "keto"
+                            else -> "veg" // Default safe fallback
+                        }
                     )
                     
                     val result = ApiClient.postForm("update_profile.php", params)
